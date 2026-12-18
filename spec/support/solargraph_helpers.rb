@@ -21,9 +21,12 @@ module SolargraphHelpers
     Solargraph::Source.load_string(str, filename)
   end
 
+  # Holds only a .solargraph.yml, so its workspace loads the plugins and maps no files.
+  PLUGIN_WORKSPACE = File.expand_path('../fixtures/plugin_workspace', __dir__)
+
   def load_sources(*sources)
     source_maps = sources.map { |s| Solargraph::SourceMap.map(s) }
-    bench = Solargraph::Bench.new(source_maps: source_maps, workspace: Solargraph::Workspace.new('.'))
+    bench = Solargraph::Bench.new(source_maps: source_maps, workspace: Solargraph::Workspace.new(PLUGIN_WORKSPACE))
     api_map.catalog bench # api_map should be defined in the spec
   end
 
