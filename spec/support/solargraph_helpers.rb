@@ -23,7 +23,7 @@ module SolargraphHelpers
 
   def load_sources(*sources)
     source_maps = sources.map { |s| Solargraph::SourceMap.map(s) }
-    bench = Solargraph::Bench.new(source_maps: source_maps)
+    bench = Solargraph::Bench.new(source_maps: source_maps, workspace: Solargraph::Workspace.new('.'))
     api_map.catalog bench # api_map should be defined in the spec
   end
 
